@@ -2,15 +2,7 @@ import React from 'react';
 import img1 from '../assets/1.jpg';
 import img2 from '../assets/2.jpg';
 import img3 from '../assets/3.jpg';
-
-// Bookshop partners. To add one, copy an entry.
-const bookshops = [
-    {
-        name: 'Epilogue Books',
-        address: 'N88W16739 Main St, Menomonee Falls, WI 53051',
-        url: 'https://www.epilogue-books.com/'
-    }
-];
+import bookshops from '../Components/bookshops';
 
 function CommunityPage() {
     return (
