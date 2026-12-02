@@ -8,7 +8,7 @@ const bookshops = [
     {
         name: 'Epilogue Books',
         address: 'N88W16739 Main St, Menomonee Falls, WI 53051',
-        url: 'https://epilogue-books.com/'
+        url: 'https://www.epilogue-books.com/'
     }
 ];
 
