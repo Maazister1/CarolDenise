@@ -1,4 +1,5 @@
 import React from 'react';
+import MessageFromMom from '../Components/MessageFromMom';
 
 /* ---------- Small inline icons (stroke = currentColor) ---------- */
 const Icon = ({ children, className = 'w-5 h-5' }) => (
@@ -8,7 +9,6 @@ const Icon = ({ children, className = 'w-5 h-5' }) => (
 );
 const PhoneIcon = (p) => <Icon {...p}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></Icon>;
 const ShieldIcon = (p) => <Icon {...p}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></Icon>;
-const HeartIcon = (p) => <Icon {...p}><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" /></Icon>;
 const ChatIcon = (p) => <Icon {...p}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></Icon>;
 const HomeIcon = (p) => <Icon {...p}><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></Icon>;
 const StarIcon = (p) => <Icon {...p}><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" /></Icon>;
@@ -301,43 +301,7 @@ function ResourcesPage() {
             </section>
 
             {/* ---------- Message From Mom ---------- */}
-            <section id="message" className="relative w-full py-16 md:py-24 px-6 md:px-12 bg-[#14213D] text-white overflow-hidden scroll-mt-20">
-                <div className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full border border-white/10"></div>
-                <HeartIcon className="pointer-events-none absolute top-10 -left-10 w-64 h-64 text-white/[0.04]" />
-
-                <div className="relative max-w-4xl mx-auto text-center">
-                    <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-white/60 mb-6 block">
-                        04 · A MESSAGE FROM MOM
-                    </span>
-                    <h2 className="text-3xl sm:text-5xl font-serif italic leading-tight mb-8">
-                        Remember that YOU matter! <br className="hidden sm:block" />And in the end, love wins!
-                    </h2>
-                    <div className="flex flex-col gap-5 text-sm sm:text-lg text-white/80 leading-relaxed font-serif text-left sm:text-center">
-                        <p>
-                            In conclusion, integrating these tools into your toolbox and into your daily life—being inquisitive, empathetic, prepared, and informed—can help you build a strong sense of social awareness, resilience, and support, both for yourself and the broader community.
-                        </p>
-                        <p>
-                            There will be times when you DO NOT KNOW what you need to know in order to move forward. That’s okay. You CAN learn what you need to learn. You can acquire the tools and resources that you need to build a good life. We’ve got this! YOU’VE GOT THIS! YOU can do this!
-                        </p>
-                        <p>
-                            When nothing seems to make sense… and you don’t know what you don’t know… go back to what you DO know: You are wanted! You are needed! And YOU, young person, are of great value! You are of unique and unrepeatable value. YOU are greatly loved by me and by many of those around you!
-                        </p>
-                        <p>
-                            The best is yet to come. Why? Because the best is ALWAYS yet to come! And in the end, LOVE WINS!
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            {/* ---------- Quote band ---------- */}
-            <section className="w-full bg-white text-[#14213D] py-16 md:py-20 px-6 md:px-12 border-b border-[#14213D]/10">
-                <div className="max-w-3xl mx-auto text-center">
-                    <span className="block text-6xl font-serif text-[#14213D]/25 leading-none -mb-4">&ldquo;</span>
-                    <blockquote className="text-xl sm:text-3xl font-serif italic leading-snug">
-                            LOVE WINS! That is the truth. If you cannot bring yourself to believe that yet, you can borrow my faith in love. Love is the MOST valuable tool in your toolbox. Keep that one close.
-                        </blockquote>
-                </div>
-            </section>
+            <MessageFromMom label="04 · A MESSAGE FROM MOM" />
 
         </div>
     );

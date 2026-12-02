@@ -3,6 +3,15 @@ import img1 from '../assets/1.jpg';
 import img2 from '../assets/2.jpg';
 import img3 from '../assets/3.jpg';
 
+// Bookshop partners. To add one, copy an entry.
+const bookshops = [
+    {
+        name: 'Epilogue Books',
+        address: 'N88W16739 Main St, Menomonee Falls, WI 53051',
+        url: 'https://epilogue-books.com/'
+    }
+];
+
 function CommunityPage() {
     return (
         <div className="w-full min-h-screen bg-white font-sans">
@@ -48,6 +57,27 @@ function CommunityPage() {
                             <p className="text-sm sm:text-base text-[#14213D]/80 leading-relaxed mb-6">
                                 We proudly collaborate with independent sellers who champion independent authors and bring stories directly to local neighborhoods.
                             </p>
+
+                            {/* Bookshop partner list */}
+                            <div className="w-full mb-6 flex flex-col gap-3">
+                                {bookshops.map((shop) => (
+                                    <a
+                                        key={shop.name}
+                                        href={shop.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="group flex items-center justify-between gap-4 bg-white border border-[#14213D]/15 border-l-4 border-l-[#14213D] p-4 no-underline hover:shadow-md transition-shadow"
+                                    >
+                                        <div>
+                                            <span className="block text-base sm:text-lg font-serif text-[#14213D]">{shop.name}</span>
+                                            <span className="block text-xs sm:text-sm text-[#14213D]/65">{shop.address}</span>
+                                        </div>
+                                        <span className="shrink-0 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#14213D] group-hover:translate-x-1 transition-transform">
+                                            Visit &rarr;
+                                        </span>
+                                    </a>
+                                ))}
+                            </div>
                             <a 
                                 href="/pages/contact" 
                                 className="inline-flex items-center justify-center bg-[#14213D] hover:bg-[#14213D]/90 text-white text-xs font-bold tracking-widest px-8 py-4 rounded-none no-underline transition-all uppercase"

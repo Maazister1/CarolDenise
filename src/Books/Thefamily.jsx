@@ -157,12 +157,22 @@ function TheFamily() {
                                 FREE CHAPTER
                             </a>
                         </div>
-                        <Link
-                            to="/pages/audiobooks"
-                            className="mt-4 inline-flex items-center justify-center bg-[#14213D] hover:bg-[#14213D]/90 text-white text-xs font-bold tracking-widest px-8 py-4 rounded-none no-underline transition-all uppercase shadow-md"
-                        >
-                            AUDIO BOOK
-                        </Link>
+                        {selectedLang === 'English' ? (
+                            <Link
+                                to="/pages/audiobooks"
+                                className="mt-4 inline-flex items-center justify-center bg-[#14213D] hover:bg-[#14213D]/90 text-white text-xs font-bold tracking-widest px-8 py-4 rounded-none no-underline transition-all uppercase shadow-md"
+                            >
+                                AUDIO BOOK
+                            </Link>
+                        ) : (
+                            <span
+                                aria-disabled="true"
+                                title={`Audio book not available in ${selectedLang}`}
+                                className="mt-4 flex items-center justify-center bg-[#14213D]/10 text-[#14213D]/50 border border-[#14213D]/15 text-xs font-bold tracking-widest px-8 py-4 uppercase cursor-not-allowed select-none"
+                            >
+                                AUDIO BOOK · NOT AVAILABLE IN {selectedLang.toUpperCase()}
+                            </span>
+                        )}
 
                     </div>
 
