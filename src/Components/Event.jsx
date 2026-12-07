@@ -37,7 +37,8 @@ const events = [
         dateLabel: 'MAY 10 - 16, 2027',
         start: '2027-05-10',
         end: '2027-05-16',
-        title: 'National Mental Health Awareness Week'
+        title: 'National Mental Health Awareness Week',
+        description: 'A week dedicated to raising awareness, breaking the stigma, and starting honest conversations about mental health. Check in on the people you love, reach out if you are struggling, and remember: you matter.'
     },
     {
         id: 'world-mental-health-day-2027',
@@ -45,7 +46,9 @@ const events = [
         dateLabel: 'SUN, OCT 10, 2027',
         start: '2027-10-10',
         end: '2027-10-10',
-        title: 'World Mental Health Day'
+        title: 'World Mental Health Day',
+        description: 'A global day for mental health education, awareness, and advocacy, recognized by the World Health Organization. Join people around the world in supporting mental well-being for everyone.',
+        link: { label: 'WHO.int', url: 'https://www.who.int/campaigns/world-mental-health-day' }
     }
 ];
 
@@ -70,7 +73,7 @@ function MiniCalendar({ start, end }) {
     const sameDay = start === end;
 
     return (
-        <div className="shrink-0 bg-white text-[#14213D] p-4 w-full sm:w-[260px] shadow-2xl rounded-xl border border-white/20">
+        <div className="shrink-0 bg-white text-[#14213D] p-3.5 w-full sm:w-[230px] shadow-2xl rounded-xl border border-white/20">
             <div className="flex justify-between items-center mb-2.5 pb-2 border-b border-[#14213D]/10">
                 <span className="text-xs font-bold tracking-wider uppercase text-[#14213D] flex items-center gap-1.5">
                     <IconCalendar className="w-4 h-4 text-[#14213D]/70" />
@@ -91,7 +94,7 @@ function MiniCalendar({ start, end }) {
                     return (
                         <div
                             key={idx}
-                            className={`h-7 text-xs flex items-center justify-center relative font-semibold rounded ${
+                            className={`h-6 text-[11px] flex items-center justify-center relative font-semibold rounded ${
                                 isMainDate
                                     ? 'bg-[#14213D] text-white font-bold shadow-md scale-105'
                                     : inRange
@@ -137,7 +140,7 @@ function EventCard({ ev }) {
             <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/30"></div>
 
             {/* Content */}
-            <div className="relative z-10 min-h-[380px] sm:min-h-[420px] p-6 sm:p-10 md:p-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div className="relative z-10 min-h-[300px] sm:min-h-[320px] p-5 sm:py-8 sm:px-16 md:px-20 flex flex-col lg:flex-row items-center justify-between gap-6">
 
                 <div className="text-left max-w-xl flex flex-col gap-3">
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -151,7 +154,7 @@ function EventCard({ ev }) {
                         </span>
                     </div>
 
-                    <h3 className="text-2xl sm:text-3xl font-serif font-normal tracking-tight text-white m-0 leading-snug drop-shadow-md">
+                    <h3 className="text-xl sm:text-2xl font-serif font-normal tracking-tight text-white m-0 leading-snug drop-shadow-md">
                         {ev.title}
                     </h3>
 
@@ -163,7 +166,7 @@ function EventCard({ ev }) {
                     )}
 
                     {ev.description && (
-                        <p className="text-xs sm:text-sm text-gray-100 leading-relaxed font-normal bg-black/40 p-3.5 rounded-xl backdrop-blur-md border border-white/10 shadow-lg">
+                        <p className="text-xs sm:text-sm text-gray-100 leading-relaxed font-normal bg-black/40 p-3 rounded-xl backdrop-blur-md border border-white/10 shadow-lg">
                             {ev.description}
                         </p>
                     )}
@@ -315,10 +318,11 @@ function Event() {
 
     return (
         <div
-            className="w-full max-w-7xl mx-auto px-4 py-6"
+            className="w-full max-w-6xl mx-auto px-4 py-6"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
         >
+            {/* Arrows sit inside the card; the card content has side padding (sm:px-16) so they never cover text */}
             <div className="relative">
                 {/* Slides */}
                 <div className="overflow-hidden rounded-2xl">
@@ -341,17 +345,17 @@ function Event() {
                             type="button"
                             onClick={() => go(index - 1)}
                             aria-label="Previous event"
-                            className="hidden sm:flex absolute sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white text-[#14213D] shadow-lg border border-[#14213D]/10 items-center justify-center hover:bg-[#14213D] hover:text-white transition-colors"
+                            className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white text-[#14213D] shadow-md border border-[#14213D]/15 items-center justify-center hover:bg-[#14213D] hover:text-white transition-colors"
                         >
-                            <IconChevronLeft className="w-5 h-5" />
+                            <IconChevronLeft className="w-4 h-4" />
                         </button>
                         <button
                             type="button"
                             onClick={() => go(index + 1)}
                             aria-label="Next event"
-                            className="hidden sm:flex absolute sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white text-[#14213D] shadow-lg border border-[#14213D]/10 items-center justify-center hover:bg-[#14213D] hover:text-white transition-colors"
+                            className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white text-[#14213D] shadow-md border border-[#14213D]/15 items-center justify-center hover:bg-[#14213D] hover:text-white transition-colors"
                         >
-                            <IconChevronRight className="w-5 h-5" />
+                            <IconChevronRight className="w-4 h-4" />
                         </button>
                     </>
                 )}
