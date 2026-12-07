@@ -2,7 +2,32 @@ import React from 'react';
 import img1 from '../assets/1.jpg';
 import img2 from '../assets/2.jpg';
 import img3 from '../assets/3.jpg';
-import bookshops from './bookshops';
+import bookshops, { communityOrganizations, collaborativeInitiatives, partnerSubtitle } from './bookshops';
+
+// Compact linked partner list for the home page cards
+function PartnerLinks({ items }) {
+    return (
+        <div className="flex flex-col gap-2 mb-5">
+            {items.map((p) => (
+                <a
+                    key={p.name}
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-3 border border-[#14213D]/15 border-l-4 border-l-[#14213D] px-4 py-3 no-underline hover:shadow-md transition-shadow"
+                >
+                    <span className="flex flex-col">
+                        <span className="text-sm font-serif text-[#14213D]">{p.name}</span>
+                        <span className="text-[11px] text-[#14213D]/60">{partnerSubtitle(p)}</span>
+                    </span>
+                    <span className="shrink-0 text-[10px] font-bold uppercase tracking-widest text-[#14213D] group-hover:translate-x-1 transition-transform">
+                        Visit &rarr;
+                    </span>
+                </a>
+            ))}
+        </div>
+    );
+}
 
 function CommunityPartners() {
     return (
@@ -45,6 +70,7 @@ function CommunityPartners() {
                         <p className="text-sm text-[#14213D]/80 leading-relaxed mb-5 font-normal">
                             Local and independent bookstore partners where you can find signed copies, special editions, and support community literacy.
                         </p>
+                        {/* Old single-bookshop markup (replaced by PartnerLinks below):
                         {bookshops.map((shop) => (
                             <a
                                 key={shop.name}
@@ -62,6 +88,8 @@ function CommunityPartners() {
                                 </span>
                             </a>
                         ))}
+                        */}
+                        <PartnerLinks items={bookshops} />
                         <a 
                             href="/pages/communitypages" 
                             className="text-xs font-bold uppercase tracking-wider text-[#14213D] hover:text-[#14213D]/70 no-underline transition-colors mt-auto"
@@ -85,6 +113,7 @@ function CommunityPartners() {
                         <p className="text-sm text-[#14213D]/80 leading-relaxed mb-5 font-normal">
                             Collaborative networks, youth leadership groups, and organizations working together to uplift families and neighborhoods.
                         </p>
+                        <PartnerLinks items={communityOrganizations} />
                         <a 
                             href="/pages/communitypages" 
                             className="text-xs font-bold uppercase tracking-wider text-[#14213D] hover:text-[#14213D]/70 no-underline transition-colors mt-auto"
@@ -108,6 +137,7 @@ function CommunityPartners() {
                         <p className="text-sm text-[#14213D]/80 leading-relaxed mb-5 font-normal">
                             Programs, outreach events, and shared spaces dedicated to advocacy, literacy growth, and empowering the next generation.
                         </p>
+                        <PartnerLinks items={collaborativeInitiatives} />
                         <a 
                             href="/pages/initiatives" 
                             className="text-xs font-bold uppercase tracking-wider text-[#14213D] hover:text-[#14213D]/70 no-underline transition-colors mt-auto"

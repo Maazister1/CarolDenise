@@ -2,7 +2,32 @@ import React from 'react';
 import img1 from '../assets/1.jpg';
 import img2 from '../assets/2.jpg';
 import img3 from '../assets/3.jpg';
-import bookshops from '../Components/bookshops';
+import bookshops, { communityOrganizations, collaborativeInitiatives, partnerSubtitle } from '../Components/bookshops';
+
+// Linked partner list (same look as the bookshop list)
+function PartnerList({ items }) {
+    return (
+        <div className="w-full mb-6 flex flex-col gap-3">
+            {items.map((p) => (
+                <a
+                    key={p.name}
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-4 bg-white border border-[#14213D]/15 border-l-4 border-l-[#14213D] p-4 no-underline hover:shadow-md transition-shadow"
+                >
+                    <div>
+                        <span className="block text-base sm:text-lg font-serif text-[#14213D]">{p.name}</span>
+                        <span className="block text-xs sm:text-sm text-[#14213D]/65">{partnerSubtitle(p)}</span>
+                    </div>
+                    <span className="shrink-0 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#14213D] group-hover:translate-x-1 transition-transform">
+                        Visit &rarr;
+                    </span>
+                </a>
+            ))}
+        </div>
+    );
+}
 
 function CommunityPage() {
     return (
@@ -62,7 +87,7 @@ function CommunityPage() {
                                     >
                                         <div>
                                             <span className="block text-base sm:text-lg font-serif text-[#14213D]">{shop.name}</span>
-                                            <span className="block text-xs sm:text-sm text-[#14213D]/65">{shop.address}</span>
+                                            <span className="block text-xs sm:text-sm text-[#14213D]/65">{partnerSubtitle(shop)}</span>
                                         </div>
                                         <span className="shrink-0 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#14213D] group-hover:translate-x-1 transition-transform">
                                             Visit &rarr;
@@ -98,6 +123,9 @@ function CommunityPage() {
                             <p className="text-sm sm:text-base text-[#14213D]/80 leading-relaxed mb-6">
                                 These partnerships help extend our reach beyond the pages of the book, bringing actionable resources and support directly to those who need it.
                             </p>
+
+                            {/* Community organization list */}
+                            <PartnerList items={communityOrganizations} />
                             <a 
                                 href="/pages/contact" 
                                 className="inline-flex items-center justify-center bg-[#14213D] hover:bg-[#14213D]/90 text-white text-xs font-bold tracking-widest px-8 py-4 rounded-none no-underline transition-all uppercase"
@@ -144,6 +172,9 @@ function CommunityPage() {
                             <p className="text-sm sm:text-base text-[#14213D]/80 leading-relaxed mb-6">
                                 We unite with local advocates to create meaningful workshops, discussions, and educational tools that resonate long after the event ends.
                             </p>
+
+                            {/* Collaborative initiative list */}
+                            <PartnerList items={collaborativeInitiatives} />
                             <a 
                                 href="/pages/contact" 
                                 className="inline-flex items-center justify-center bg-[#14213D] hover:bg-[#14213D]/90 text-white text-xs font-bold tracking-widest px-8 py-4 rounded-none no-underline transition-all uppercase"

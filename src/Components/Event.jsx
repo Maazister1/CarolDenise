@@ -1,6 +1,6 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import calenderbg from '../assets/CalenderBg.png'
-import { IconMapPin, IconCalendar, IconClock, IconSparkles, IconExternalLink } from '@tabler/icons-react'
+import { IconMapPin, IconCalendar, IconClock, IconSparkles, IconExternalLink, IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
 
 // ---------------------------------------------------------------------------
 // Calendar of events.
@@ -30,6 +30,22 @@ const events = [
         description: 'Go to FallsRec.org for more information or call the Menomonee Falls Community Education and Recreation Department, Monday - Friday, 8AM - 4:30PM, at 262-255-8460.',
         link: { label: 'FallsRec.org', url: 'https://www.fallsrec.org/' },
         phone: { label: '262-255-8460', tel: '+12622558460' }
+    },
+    {
+        id: 'mental-health-awareness-week-2027',
+        badge: 'Awareness Week',
+        dateLabel: 'MAY 10 - 16, 2027',
+        start: '2027-05-10',
+        end: '2027-05-16',
+        title: 'National Mental Health Awareness Week'
+    },
+    {
+        id: 'world-mental-health-day-2027',
+        badge: 'Hosted by WHO',
+        dateLabel: 'SUN, OCT 10, 2027',
+        start: '2027-10-10',
+        end: '2027-10-10',
+        title: 'World Mental Health Day'
     }
 ];
 
@@ -107,6 +123,174 @@ function MiniCalendar({ start, end }) {
     );
 }
 
+function EventCard({ ev }) {
+    return (
+        <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+
+            {/* Background image */}
+            <img
+                src={calenderbg}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/30"></div>
+
+            {/* Content */}
+            <div className="relative z-10 min-h-[380px] sm:min-h-[420px] p-6 sm:p-10 md:p-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+
+                <div className="text-left max-w-xl flex flex-col gap-3">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="bg-amber-500/25 text-amber-300 border border-amber-500/40 text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                            <IconSparkles className="w-3.5 h-3.5" />
+                            {ev.badge}
+                        </span>
+                        <span className="text-[11px] font-semibold tracking-wider text-gray-100 flex items-center gap-1.5 bg-black/40 px-3 py-1 rounded-full backdrop-blur-md">
+                            <IconClock className="w-3.5 h-3.5 text-amber-300" />
+                            {ev.dateLabel}
+                        </span>
+                    </div>
+
+                    <h3 className="text-2xl sm:text-3xl font-serif font-normal tracking-tight text-white m-0 leading-snug drop-shadow-md">
+                        {ev.title}
+                    </h3>
+
+                    {ev.location && (
+                        <p className="text-xs sm:text-sm font-medium text-amber-200 tracking-wide flex items-center gap-1.5 drop-shadow">
+                            <IconMapPin className="w-4 h-4 text-amber-400 shrink-0" />
+                            {ev.location}
+                        </p>
+                    )}
+
+                    {ev.description && (
+                        <p className="text-xs sm:text-sm text-gray-100 leading-relaxed font-normal bg-black/40 p-3.5 rounded-xl backdrop-blur-md border border-white/10 shadow-lg">
+                            {ev.description}
+                        </p>
+                    )}
+
+                    {(ev.link || ev.phone) && (
+                        <div className="flex flex-wrap gap-3">
+                            {ev.link && (
+                                <a
+                                    href={ev.link.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-center gap-1.5 bg-white text-[#14213D] text-[11px] font-bold uppercase tracking-widest px-4 py-2 no-underline hover:bg-white/90 transition-colors"
+                                >
+                                    {ev.link.label}
+                                    <IconExternalLink className="w-3.5 h-3.5" />
+                                </a>
+                            )}
+                            {ev.phone && (
+                                <a
+                                    href={`tel:${ev.phone.tel}`}
+                                    className="flex items-center gap-1.5 border border-white/50 text-white text-[11px] font-bold uppercase tracking-widest px-4 py-2 no-underline hover:bg-white/10 transition-colors"
+                                >
+                                    Call {ev.phone.label}
+                                </a>
+                            )}
+                        </div>
+                    )}
+                </div>
+
+                <MiniCalendar start={ev.start} end={ev.end} />
+            </div>
+        </div>
+    );
+}
+
+// ---------------------------------------------------------------------------
+// OLD layout (all events stacked one under another), kept for reference.
+// Replaced by the slider below.
+// ---------------------------------------------------------------------------
+// function EventStackedOld() {
+//     const today = new Date();
+//     today.setHours(0, 0, 0, 0);
+//     const upcoming = events
+//         .filter((e) => parseDate(e.end) >= today)
+//         .sort((a, b) => parseDate(a.start) - parseDate(b.start));
+//
+//     if (upcoming.length === 0) return null;
+//
+//     return (
+//         <div className="w-full max-w-7xl mx-auto px-4 py-6 flex flex-col gap-6">
+//             {upcoming.map((ev) => (
+//                 <div key={ev.id} className="relative w-full rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+//
+//                     {/* Background image */}
+//                     <img
+//                         src={calenderbg}
+//                         alt=""
+//                         aria-hidden="true"
+//                         className="absolute inset-0 w-full h-full object-cover"
+//                     />
+//                     <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/30"></div>
+//
+//                     {/* Content */}
+//                     <div className="relative z-10 min-h-[380px] sm:min-h-[420px] p-6 sm:p-10 md:p-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+//
+//                         <div className="text-left max-w-xl flex flex-col gap-3">
+//                             <div className="flex flex-wrap items-center gap-2.5">
+//                                 <span className="bg-amber-500/25 text-amber-300 border border-amber-500/40 text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+//                                     <IconSparkles className="w-3.5 h-3.5" />
+//                                     {ev.badge}
+//                                 </span>
+//                                 <span className="text-[11px] font-semibold tracking-wider text-gray-100 flex items-center gap-1.5 bg-black/40 px-3 py-1 rounded-full backdrop-blur-md">
+//                                     <IconClock className="w-3.5 h-3.5 text-amber-300" />
+//                                     {ev.dateLabel}
+//                                 </span>
+//                             </div>
+//
+//                             <h3 className="text-2xl sm:text-3xl font-serif font-normal tracking-tight text-white m-0 leading-snug drop-shadow-md">
+//                                 {ev.title}
+//                             </h3>
+//
+//                             {ev.location && (
+//                                 <p className="text-xs sm:text-sm font-medium text-amber-200 tracking-wide flex items-center gap-1.5 drop-shadow">
+//                                     <IconMapPin className="w-4 h-4 text-amber-400 shrink-0" />
+//                                     {ev.location}
+//                                 </p>
+//                             )}
+//
+//                             {ev.description && (
+//                                 <p className="text-xs sm:text-sm text-gray-100 leading-relaxed font-normal bg-black/40 p-3.5 rounded-xl backdrop-blur-md border border-white/10 shadow-lg">
+//                                     {ev.description}
+//                                 </p>
+//                             )}
+//
+//                             {(ev.link || ev.phone) && (
+//                                 <div className="flex flex-wrap gap-3">
+//                                     {ev.link && (
+//                                         <a
+//                                             href={ev.link.url}
+//                                             target="_blank"
+//                                             rel="noopener noreferrer"
+//                                             className="flex items-center gap-1.5 bg-white text-[#14213D] text-[11px] font-bold uppercase tracking-widest px-4 py-2 no-underline hover:bg-white/90 transition-colors"
+//                                         >
+//                                             {ev.link.label}
+//                                             <IconExternalLink className="w-3.5 h-3.5" />
+//                                         </a>
+//                                     )}
+//                                     {ev.phone && (
+//                                         <a
+//                                             href={`tel:${ev.phone.tel}`}
+//                                             className="flex items-center gap-1.5 border border-white/50 text-white text-[11px] font-bold uppercase tracking-widest px-4 py-2 no-underline hover:bg-white/10 transition-colors"
+//                                         >
+//                                             Call {ev.phone.label}
+//                                         </a>
+//                                     )}
+//                                 </div>
+//                             )}
+//                         </div>
+//
+//                         <MiniCalendar start={ev.start} end={ev.end} />
+//                     </div>
+//                 </div>
+//             ))}
+//         </div>
+//     )
+// }
+
 function Event() {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -114,79 +298,100 @@ function Event() {
         .filter((e) => parseDate(e.end) >= today)
         .sort((a, b) => parseDate(a.start) - parseDate(b.start));
 
-    if (upcoming.length === 0) return null;
+    const [index, setIndex] = useState(0);
+    const [paused, setPaused] = useState(false);
+    const count = upcoming.length;
+
+    // Auto-advance every 7s (pauses while hovered)
+    useEffect(() => {
+        if (count < 2 || paused) return;
+        const t = setTimeout(() => setIndex((i) => (i + 1) % count), 7000);
+        return () => clearTimeout(t);
+    }, [index, paused, count]);
+
+    if (count === 0) return null;
+
+    const go = (i) => setIndex((i + count) % count);
 
     return (
-        <div className="w-full max-w-7xl mx-auto px-4 py-6 flex flex-col gap-6">
-            {upcoming.map((ev) => (
-                <div key={ev.id} className="relative w-full rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
-
-                    {/* Background image */}
-                    <img
-                        src={calenderbg}
-                        alt=""
-                        aria-hidden="true"
-                        className="absolute inset-0 w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/30"></div>
-
-                    {/* Content */}
-                    <div className="relative z-10 min-h-[380px] sm:min-h-[420px] p-6 sm:p-10 md:p-12 flex flex-col lg:flex-row items-center justify-between gap-8">
-
-                        <div className="text-left max-w-xl flex flex-col gap-3">
-                            <div className="flex flex-wrap items-center gap-2.5">
-                                <span className="bg-amber-500/25 text-amber-300 border border-amber-500/40 text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
-                                    <IconSparkles className="w-3.5 h-3.5" />
-                                    {ev.badge}
-                                </span>
-                                <span className="text-[11px] font-semibold tracking-wider text-gray-100 flex items-center gap-1.5 bg-black/40 px-3 py-1 rounded-full backdrop-blur-md">
-                                    <IconClock className="w-3.5 h-3.5 text-amber-300" />
-                                    {ev.dateLabel}
-                                </span>
+        <div
+            className="w-full max-w-7xl mx-auto px-4 py-6"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+        >
+            <div className="relative">
+                {/* Slides */}
+                <div className="overflow-hidden rounded-2xl">
+                    <div
+                        className="flex transition-transform duration-700 ease-in-out"
+                        style={{ transform: `translateX(-${index * 100}%)` }}
+                    >
+                        {upcoming.map((ev, i) => (
+                            <div key={ev.id} className="w-full shrink-0" aria-hidden={i !== index}>
+                                <EventCard ev={ev} />
                             </div>
-
-                            <h3 className="text-2xl sm:text-3xl font-serif font-normal tracking-tight text-white m-0 leading-snug drop-shadow-md">
-                                {ev.title}
-                            </h3>
-
-                            <p className="text-xs sm:text-sm font-medium text-amber-200 tracking-wide flex items-center gap-1.5 drop-shadow">
-                                <IconMapPin className="w-4 h-4 text-amber-400 shrink-0" />
-                                {ev.location}
-                            </p>
-
-                            <p className="text-xs sm:text-sm text-gray-100 leading-relaxed font-normal bg-black/40 p-3.5 rounded-xl backdrop-blur-md border border-white/10 shadow-lg">
-                                {ev.description}
-                            </p>
-
-                            {(ev.link || ev.phone) && (
-                                <div className="flex flex-wrap gap-3">
-                                    {ev.link && (
-                                        <a
-                                            href={ev.link.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex items-center gap-1.5 bg-white text-[#14213D] text-[11px] font-bold uppercase tracking-widest px-4 py-2 no-underline hover:bg-white/90 transition-colors"
-                                        >
-                                            {ev.link.label}
-                                            <IconExternalLink className="w-3.5 h-3.5" />
-                                        </a>
-                                    )}
-                                    {ev.phone && (
-                                        <a
-                                            href={`tel:${ev.phone.tel}`}
-                                            className="flex items-center gap-1.5 border border-white/50 text-white text-[11px] font-bold uppercase tracking-widest px-4 py-2 no-underline hover:bg-white/10 transition-colors"
-                                        >
-                                            Call {ev.phone.label}
-                                        </a>
-                                    )}
-                                </div>
-                            )}
-                        </div>
-
-                        <MiniCalendar start={ev.start} end={ev.end} />
+                        ))}
                     </div>
                 </div>
-            ))}
+
+                {/* Arrows */}
+                {count > 1 && (
+                    <>
+                        <button
+                            type="button"
+                            onClick={() => go(index - 1)}
+                            aria-label="Previous event"
+                            className="hidden sm:flex absolute sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white text-[#14213D] shadow-lg border border-[#14213D]/10 items-center justify-center hover:bg-[#14213D] hover:text-white transition-colors"
+                        >
+                            <IconChevronLeft className="w-5 h-5" />
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => go(index + 1)}
+                            aria-label="Next event"
+                            className="hidden sm:flex absolute sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white text-[#14213D] shadow-lg border border-[#14213D]/10 items-center justify-center hover:bg-[#14213D] hover:text-white transition-colors"
+                        >
+                            <IconChevronRight className="w-5 h-5" />
+                        </button>
+                    </>
+                )}
+            </div>
+
+            {/* Dots + counter */}
+            {count > 1 && (
+                <div className="flex items-center justify-center gap-3 mt-5">
+                    <button
+                        type="button"
+                        onClick={() => go(index - 1)}
+                        aria-label="Previous event"
+                        className="sm:hidden w-8 h-8 rounded-full bg-white text-[#14213D] shadow border border-[#14213D]/10 flex items-center justify-center"
+                    >
+                        <IconChevronLeft className="w-4 h-4" />
+                    </button>
+                    {upcoming.map((ev, i) => (
+                        <button
+                            key={ev.id}
+                            type="button"
+                            onClick={() => go(i)}
+                            aria-label={`Show event ${i + 1}: ${ev.title}`}
+                            className={`h-2.5 rounded-full transition-all duration-300 ${
+                                i === index ? 'w-10 bg-[#14213D]' : 'w-2.5 bg-[#14213D]/25 hover:bg-[#14213D]/50'
+                            }`}
+                        />
+                    ))}
+                    <span className="ml-2 text-[11px] font-semibold tracking-widest text-[#14213D]/60">
+                        {index + 1} / {count}
+                    </span>
+                    <button
+                        type="button"
+                        onClick={() => go(index + 1)}
+                        aria-label="Next event"
+                        className="sm:hidden w-8 h-8 rounded-full bg-white text-[#14213D] shadow border border-[#14213D]/10 flex items-center justify-center"
+                    >
+                        <IconChevronRight className="w-4 h-4" />
+                    </button>
+                </div>
+            )}
         </div>
     )
 }
