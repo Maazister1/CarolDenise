@@ -3,9 +3,13 @@ import React from 'react';
 // import img1 from '../assets/1.jpg';
 // import img2 from '../assets/2.jpg';
 // import img3 from '../assets/3.jpg';
-import img1 from '../assets/community-bookshop.jpg';      // pexels.com/photo/17910625
-import img2 from '../assets/community-organizations.jpg'; // pexels.com/photo/5710984
-import img3 from '../assets/community-initiatives.jpg';   // pexels.com/photo/6646949
+// Earlier stock photos (removed, replaced by the photos picked by the team):
+// import img1 from '../assets/community-bookshop.jpg';      // pexels.com/photo/17910625
+// import img2 from '../assets/community-organizations.jpg'; // pexels.com/photo/5710984
+// import img3 from '../assets/community-initiatives.jpg';   // pexels.com/photo/6646949
+import img1 from '../assets/partners-bookshops.jpg';     // pexels.com/photo/36442029
+import img2 from '../assets/partners-organizations.jpg'; // pexels.com/photo/8815065
+import img3 from '../assets/partners-initiatives.jpg';   // pexels.com/photo/8199707
 import bookshops, { communityOrganizations, collaborativeInitiatives, partnerSubtitle } from './bookshops';
 
 // Previous version of the list items (every box navy, white on hover):
