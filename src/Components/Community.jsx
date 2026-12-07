@@ -8,30 +8,57 @@ import img2 from '../assets/community-organizations.jpg'; // pexels.com/photo/57
 import img3 from '../assets/community-initiatives.jpg';   // pexels.com/photo/6646949
 import bookshops, { communityOrganizations, collaborativeInitiatives, partnerSubtitle } from './bookshops';
 
+// Previous version of the list items (every box navy, white on hover):
+//             {items.map((p) => (
+//                 <a
+//                     key={p.name}
+//                     href={p.url}
+//                     target="_blank"
+//                     rel="noopener noreferrer"
+//                     // Navy box with white text; turns white with navy text on hover.
+//                     // Fixed min height keeps every box the same size (long names wrap to 2 lines).
+//                     // Old style: "border border-[#14213D]/15 border-l-4 border-l-[#14213D] ... hover:shadow-md" with navy text
+//                     className="group flex items-center justify-between gap-3 min-h-[64px] md:min-h-[78px] bg-[#14213D] border border-[#14213D] border-l-4 px-4 py-2.5 no-underline hover:bg-white transition-colors duration-300"
+//                 >
+//                     <span className="flex flex-col">
+//                         <span className="text-sm font-serif leading-snug text-white group-hover:text-[#14213D] transition-colors">{p.name}</span>
+//                         <span className="text-[11px] text-white/70 group-hover:text-[#14213D]/60 transition-colors">{partnerSubtitle(p)}</span>
+//                     </span>
+//                     <span className="shrink-0 text-[10px] font-bold uppercase tracking-widest text-white group-hover:text-[#14213D] group-hover:translate-x-1 transition-all">
+//                         Visit &rarr;
+//                     </span>
+//                 </a>
+//             ))}
+
 // Compact linked partner list for the home page cards
 function PartnerLinks({ items }) {
     return (
         <div className="flex flex-col gap-2 mb-5">
-            {items.map((p) => (
-                <a
-                    key={p.name}
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    // Navy box with white text; turns white with navy text on hover.
-                    // Fixed min height keeps every box the same size (long names wrap to 2 lines).
-                    // Old style: "border border-[#14213D]/15 border-l-4 border-l-[#14213D] ... hover:shadow-md" with navy text
-                    className="group flex items-center justify-between gap-3 min-h-[64px] md:min-h-[78px] bg-[#14213D] border border-[#14213D] border-l-4 px-4 py-2.5 no-underline hover:bg-white transition-colors duration-300"
-                >
-                    <span className="flex flex-col">
-                        <span className="text-sm font-serif leading-snug text-white group-hover:text-[#14213D] transition-colors">{p.name}</span>
-                        <span className="text-[11px] text-white/70 group-hover:text-[#14213D]/60 transition-colors">{partnerSubtitle(p)}</span>
-                    </span>
-                    <span className="shrink-0 text-[10px] font-bold uppercase tracking-widest text-white group-hover:text-[#14213D] group-hover:translate-x-1 transition-all">
-                        Visit &rarr;
-                    </span>
-                </a>
-            ))}
+            {items.map((p, i) => {
+                // First box in each column is navy with white text.
+                // The rest are white with navy text and turn navy on hover.
+                const first = i === 0;
+                return (
+                    <a
+                        key={p.name}
+                        href={p.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        // Fixed min height keeps every box the same size (long names wrap to 2 lines).
+                        className={`group flex items-center justify-between gap-3 min-h-[64px] md:min-h-[78px] border border-l-4 px-4 py-2.5 no-underline transition-colors duration-300 ${
+                            first ? 'bg-[#14213D] border-[#14213D] hover:shadow-lg' : 'bg-white border-[#14213D]/15 border-l-[#14213D] hover:bg-[#14213D] hover:border-[#14213D]'
+                        }`}
+                    >
+                        <span className="flex flex-col">
+                            <span className={`text-sm font-serif leading-snug transition-colors ${first ? 'text-white' : 'text-[#14213D] group-hover:text-white'}`}>{p.name}</span>
+                            <span className={`text-[11px] transition-colors ${first ? 'text-white/70' : 'text-[#14213D]/60 group-hover:text-white/70'}`}>{partnerSubtitle(p)}</span>
+                        </span>
+                        <span className={`shrink-0 text-[10px] font-bold uppercase tracking-widest group-hover:translate-x-1 transition-all ${first ? 'text-white' : 'text-[#14213D] group-hover:text-white'}`}>
+                            Visit &rarr;
+                        </span>
+                    </a>
+                );
+            })}
         </div>
     );
 }
