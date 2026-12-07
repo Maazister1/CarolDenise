@@ -1,7 +1,11 @@
 import React from 'react';
-import img1 from '../assets/1.jpg';
-import img2 from '../assets/2.jpg';
-import img3 from '../assets/3.jpg';
+// Old AI-generated images (replaced with real stock photos from Pexels, free license)
+// import img1 from '../assets/1.jpg';
+// import img2 from '../assets/2.jpg';
+// import img3 from '../assets/3.jpg';
+import img1 from '../assets/community-bookshop.jpg';      // pexels.com/photo/17910625
+import img2 from '../assets/community-organizations.jpg'; // pexels.com/photo/5710984
+import img3 from '../assets/community-initiatives.jpg';   // pexels.com/photo/6646949
 import bookshops, { communityOrganizations, collaborativeInitiatives, partnerSubtitle } from './bookshops';
 
 // Compact linked partner list for the home page cards
@@ -14,13 +18,16 @@ function PartnerLinks({ items }) {
                     href={p.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-3 border border-[#14213D]/15 border-l-4 border-l-[#14213D] px-4 py-3 no-underline hover:shadow-md transition-shadow"
+                    // Navy box with white text; turns white with navy text on hover.
+                    // Fixed min height keeps every box the same size (long names wrap to 2 lines).
+                    // Old style: "border border-[#14213D]/15 border-l-4 border-l-[#14213D] ... hover:shadow-md" with navy text
+                    className="group flex items-center justify-between gap-3 min-h-[64px] md:min-h-[78px] bg-[#14213D] border border-[#14213D] border-l-4 px-4 py-2.5 no-underline hover:bg-white transition-colors duration-300"
                 >
                     <span className="flex flex-col">
-                        <span className="text-sm font-serif text-[#14213D]">{p.name}</span>
-                        <span className="text-[11px] text-[#14213D]/60">{partnerSubtitle(p)}</span>
+                        <span className="text-sm font-serif leading-snug text-white group-hover:text-[#14213D] transition-colors">{p.name}</span>
+                        <span className="text-[11px] text-white/70 group-hover:text-[#14213D]/60 transition-colors">{partnerSubtitle(p)}</span>
                     </span>
-                    <span className="shrink-0 text-[10px] font-bold uppercase tracking-widest text-[#14213D] group-hover:translate-x-1 transition-transform">
+                    <span className="shrink-0 text-[10px] font-bold uppercase tracking-widest text-white group-hover:text-[#14213D] group-hover:translate-x-1 transition-all">
                         Visit &rarr;
                     </span>
                 </a>
@@ -67,7 +74,7 @@ function CommunityPartners() {
                         <h3 className="text-xl font-serif text-[#14213D] font-normal mb-2">
                             Independent Bookshops
                         </h3>
-                        <p className="text-sm text-[#14213D]/80 leading-relaxed mb-5 font-normal">
+                        <p className="text-sm text-[#14213D]/80 leading-relaxed mb-5 font-normal md:min-h-[4.5rem]">
                             Local and independent bookstore partners where you can find signed copies, special editions, and support community literacy.
                         </p>
                         {/* Old single-bookshop markup (replaced by PartnerLinks below):
@@ -110,7 +117,7 @@ function CommunityPartners() {
                         <h3 className="text-xl font-serif text-[#14213D] font-normal mb-2">
                             Community Partners
                         </h3>
-                        <p className="text-sm text-[#14213D]/80 leading-relaxed mb-5 font-normal">
+                        <p className="text-sm text-[#14213D]/80 leading-relaxed mb-5 font-normal md:min-h-[4.5rem]">
                             Collaborative networks, youth leadership groups, and organizations working together to uplift families and neighborhoods.
                         </p>
                         <PartnerLinks items={communityOrganizations} />
@@ -134,7 +141,7 @@ function CommunityPartners() {
                         <h3 className="text-xl font-serif text-[#14213D] font-normal mb-2">
                             Collaborative Initiatives
                         </h3>
-                        <p className="text-sm text-[#14213D]/80 leading-relaxed mb-5 font-normal">
+                        <p className="text-sm text-[#14213D]/80 leading-relaxed mb-5 font-normal md:min-h-[4.5rem]">
                             Programs, outreach events, and shared spaces dedicated to advocacy, literacy growth, and empowering the next generation.
                         </p>
                         <PartnerLinks items={collaborativeInitiatives} />
@@ -153,4 +160,4 @@ function CommunityPartners() {
     );
 }
 
-export default CommunityPartners;
+export default CommunityPartners;
