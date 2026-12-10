@@ -16,7 +16,8 @@ function Hero() {
                 
                 {/* Subtitle Tag */}
                 <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-white/90 mb-4">
-                    THE OFFICIAL SITE OF CAROL DENISE
+                    {/* THE OFFICIAL SITE OF CAROL DENISE */}
+                    Carol Denise Author of Wisconsin
                 </span>
 
                 {/* Main Headline */}
