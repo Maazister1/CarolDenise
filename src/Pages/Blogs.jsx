@@ -24,7 +24,11 @@ function Blogs() {
     const categories = ['All', ...new Set(blogPosts.map((p) => p.category))];
     const [active, setActive] = useState('All');
 
-    const [featured, ...rest] = blogPosts;
+    // Old: only the first post was featured.
+    // const [featured, ...rest] = blogPosts;
+    // Now every post marked `featured: true` gets its own banner, stacked in list order.
+    const featuredPosts = blogPosts.filter((p) => p.featured);
+    const rest = blogPosts.filter((p) => !p.featured);
     const filtered = active === 'All' ? rest : blogPosts.filter((p) => p.category === active);
 
     return (
@@ -45,9 +49,9 @@ function Blogs() {
                 </div>
             </section>
 
-            {/* ---------- Featured post ---------- */}
-            {active === 'All' && featured && (
-                <section className="w-full py-16 md:py-20 px-6 md:px-12">
+            {/* ---------- Featured posts (one banner per featured post) ---------- */}
+            {active === 'All' && featuredPosts.map((featured, i) => (
+                <section key={featured.slug} className={`w-full px-6 md:px-12 ${i === 0 ? 'pt-16 md:pt-20' : 'pt-8 md:pt-10'} ${i === featuredPosts.length - 1 ? 'pb-16 md:pb-20' : ''}`}>
                     <div className="max-w-7xl mx-auto">
                         <Link
                             to={`/pages/blogs/${featured.slug}`}
@@ -60,7 +64,7 @@ function Blogs() {
                                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                                 />
                                 <span className="absolute top-5 left-5 bg-white text-[#14213D] text-[10px] font-bold uppercase tracking-widest px-3 py-1.5">
-                                    Featured
+                                    {featured.badge || 'Featured'}
                                 </span>
                             </div>
                             <div className="lg:col-span-5 flex flex-col justify-center p-8 sm:p-12">
@@ -79,7 +83,7 @@ function Blogs() {
                         </Link>
                     </div>
                 </section>
-            )}
+            ))}
 
             {/* ---------- Posts grid ---------- */}
             <section className={`w-full pb-16 md:pb-24 px-6 md:px-12 ${active === 'All' ? '' : 'pt-16 md:pt-20'}`}>
